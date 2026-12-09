@@ -31,7 +31,8 @@
         { n: 10, title: "Git, GitHub & Pages",    path: "main container/Week10.html" },
         { n: 11, title: "React components",       path: "main container/Week11.html" },
         { n: 12, title: "State & effects",        path: "main container/Week12.html" },
-        { n: 13, title: "React forms",            path: "main container/Week13.html" }
+        { n: 13, title: "Forms & routing",        path: "main container/Week13.html" },
+        { n: 14, title: "APIs & Node.js",          path: "main container/Week14.html" }
     ];
 
     // Where the "back" link on an exercise page should go.
@@ -58,7 +59,11 @@
         ["week 12/week 12-2/", "week 12/week 12-2/index.html", "Week 12-2"],
         ["week 12/",         "main container/Week12.html",  "Week 12"],
         ["week 13/week 13-1/", "week 13/week 13-1/index.html", "Week 13-1"],
-        ["week 13/",         "main container/Week13.html",  "Week 13"]
+        ["week 13/week 13-2/", "week 13/week 13-2/index.html", "Week 13-2"],
+        ["week 13/",         "main container/Week13.html",  "Week 13"],
+        ["week 14/week 14-1/", "week 14/week 14-1/index.html", "Week 14-1"],
+        ["week 14/week 14-2/", "week 14/week 14-2/index.html", "Week 14-2"],
+        ["week 14/",         "main container/Week14.html",  "Week 14"]
     ];
 
     var here = decodeURIComponent(location.href.split("#")[0].split("?")[0]);

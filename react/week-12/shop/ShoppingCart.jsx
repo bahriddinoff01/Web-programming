@@ -1,12 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import products from "./products";
 import ProductList from "./ProductList";
 import CartPanel from "./CartPanel";
 
+const STORAGE_KEY = "week12-shopping-cart";
+
 // Parent component: owns the cart state and passes it down (lifting state up).
 const ShoppingCart = () => {
   // State: array of cart items, e.g. [{ id, name, price, image, quantity }]
-  const [cart, setCart] = useState([]);
+  // Start from localStorage so the cart is remembered after a refresh.
+  const [cart, setCart] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  }, [cart]);
 
   // Add: if the product is already in the cart, add 1 to its quantity;
   // otherwise put a new item (quantity 1) at the end of the array.
